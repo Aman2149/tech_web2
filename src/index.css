@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* White page, deep-purple accent. Ivory type sits on the purple;
+   type on the white page uses the same purple so it stays readable.
+   Montserrat for body, Marcellus for headlines. */
+:root {
+  --background: #ffffff;
+  --foreground: #15093a;
+  --body-text: #15093a;
+  --muted: #15093a;
+  --muted-foreground: #15093a;
+  --border: #d9d4e6;
+  --ink: #15093a;
+  --ink-foreground: #fffff0;
+  --accent: #15093a;
+  --accent-strong: #15093a;
+  --accent-soft: #15093a;
+  --accent-foreground: #fffff0;
+  --accent-tint: #15093a;
+  --surface: #15093a;
+  --ivory: #fffff0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-body-text: var(--body-text);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-surface: var(--surface);
+  --color-ivory: var(--ivory);
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Marcellus", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--body-text);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--foreground);
+}
+
+/* Ivory type on the purple panels. White chips inside those panels
+   switch back to purple type (initials, form fields). */
+.bg-surface,
+.bg-accent-tint {
+  --foreground: var(--ivory);
+  --body-text: var(--ivory);
+  --muted-foreground: var(--ivory);
+  --accent-strong: var(--ivory);
+  --accent-soft: var(--ivory);
+  --color-foreground: var(--ivory);
+  --color-body-text: var(--ivory);
+  --color-muted-foreground: var(--ivory);
+  --color-accent-strong: var(--ivory);
+  --color-accent-soft: var(--ivory);
+  color: var(--ivory);
+}
+
+.footer-plain {
+  background: #e8e8e8;
+  color: #000000;
+  --foreground: #000000;
+  --body-text: #000000;
+  --muted-foreground: #000000;
+  --color-foreground: #000000;
+  --color-body-text: #000000;
+  --color-muted-foreground: #000000;
+}
+
+/* Hero pillars: dark at rest. Tap, click, or hover fades in a soft
+   pale-blue card. Hover applies from the sm breakpoint up, where the
+   full text is always shown. */
+.rule-tab {
+  border: none;
+  transition:
+    background-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.rule-tab[aria-selected="true"],
+.rule-tab:hover {
+  background: #e8f2ff;
+  color: #15093a;
+  box-shadow: 0 8px 22px rgba(142, 180, 240, 0.38);
+}
+
+.pillar-card {
+  background: #15093a;
+  color: #fffff0;
+  border: 1px solid #d9d4e6;
+  box-shadow: none;
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.pillar-card h2,
+.pillar-card p {
+  color: #fffff0;
+}
+
+.pillar-card[data-open="true"],
+.pillar-card:focus-visible {
+  background: #e8f2ff;
+  color: #15093a;
+  border-color: #8eb4f0;
+  box-shadow: 0 10px 28px rgba(142, 180, 240, 0.38);
+}
+
+.pillar-card[data-open="true"] h2,
+.pillar-card:focus-visible h2 {
+  color: #2f6fbe;
+}
+
+.pillar-card[data-open="true"] p,
+.pillar-card:focus-visible p {
+  color: #15093a;
+}
+
+@media (min-width: 640px) {
+  .pillar-card:hover {
+    background: #e8f2ff;
+    color: #15093a;
+    border-color: #8eb4f0;
+    box-shadow: 0 10px 28px rgba(142, 180, 240, 0.38);
+  }
+
+  .pillar-card:hover h2 {
+    color: #2f6fbe;
+  }
+
+  .pillar-card:hover p {
+    color: #15093a;
+  }
+}
+
+/* Why us: topic buttons stay one size. The selected name fades to
+   pale blue, and the sentence stays in the shared panel. */
+.why-card {
+  background: #15093a;
+  color: #fffff0;
+  border: 1px solid #d9d4e6;
+  box-shadow: none;
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.why-card[aria-selected="true"],
+.why-card:focus-visible {
+  background: #e8f2ff;
+  color: #15093a;
+  border-color: #8eb4f0;
+  box-shadow: 0 10px 28px rgba(142, 180, 240, 0.38);
+}
+
+.why-panel {
+  background: #e8f2ff;
+  color: #15093a;
+  border: 1px solid #8eb4f0;
+  box-shadow: 0 10px 28px rgba(142, 180, 240, 0.38);
+}
+
+.why-panel h3 {
+  color: #2f6fbe;
+}
+
+.why-panel p {
+  color: #15093a;
+}
+
+.bg-surface .bg-background,
+.bg-accent-tint .bg-background {
+  --foreground: #15093a;
+  --body-text: #15093a;
+  --muted-foreground: #15093a;
+  --accent-strong: #15093a;
+  --accent-soft: #15093a;
+  --color-foreground: #15093a;
+  --color-body-text: #15093a;
+  --color-muted-foreground: #15093a;
+  --color-accent-strong: #15093a;
+  --color-accent-soft: #15093a;
+  color: #15093a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2.5rem;
+  }
+}

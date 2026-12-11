@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/our-story", "destination": "/about", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/blogs", "destination": "/insights", "permanent": true },
+    { "source": "/technology", "destination": "/approach", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
